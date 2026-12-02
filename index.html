@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f3e7d6" />
     <title>Bonsai Garden</title>
-    <script type="module" crossorigin src="./assets/index-BhvTR57H.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DVEnBY45.css">
+    <script type="module" crossorigin src="./assets/index-ohyP6zuP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzBq9zkF.css">
   </head>
   <body>
     <canvas id="scene" aria-label="3D bonsai garden"></canvas>
@@ -63,6 +63,15 @@
       <div class="row">
         <label for="size" class="label">Size <output id="sizeOut">1.0×</output></label>
         <input type="range" id="size" min="0.5" max="2" step="0.05" value="1" />
+      </div>
+
+      <div id="rotateRow" class="row" hidden>
+        <label for="rotate" class="label">Rotate <output id="rotateOut">0°</output></label>
+        <div class="rotate-ctl">
+          <button type="button" class="ghost small" id="rotL" title="Rotate left (Q)">⟲ 15°</button>
+          <input type="range" id="rotate" min="0" max="355" step="5" value="0" aria-label="Rotation in degrees" />
+          <button type="button" class="ghost small" id="rotR" title="Rotate right (E)">15° ⟳</button>
+        </div>
       </div>
 
       <p id="selectionInfo" class="muted"></p>
