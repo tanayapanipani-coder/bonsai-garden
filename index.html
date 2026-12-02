@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f3e7d6" />
     <title>Bonsai Garden</title>
-    <script type="module" crossorigin src="./assets/index-D2o8lJ6z.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DyhUIoHo.css">
+    <script type="module" crossorigin src="./assets/index-BhvTR57H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DVEnBY45.css">
   </head>
   <body>
     <canvas id="scene" aria-label="3D bonsai garden"></canvas>
@@ -30,8 +30,8 @@
         <button data-tool="hill">
           <svg viewBox="0 0 24 24"><path d="M2 19c3-7 7-9 10-9s7 2 10 9z" /></svg><span>Hill</span>
         </button>
-        <button data-tool="mountain">
-          <svg viewBox="0 0 24 24"><path d="M2 20 10 5l4 7 2-3 6 11z" /><path d="m8.5 8 1.5 2 1.5-2" /></svg><span>Mountain</span>
+        <button data-tool="boulder">
+          <svg viewBox="0 0 24 24"><path d="M3 20c0-6 3-11 8-12 5-1 9 3 10 7l-1 5z" /><path d="M9 9c1 3 1 6 0 11" /></svg><span>Boulder</span>
         </button>
         <button data-tool="pond">
           <svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="5" /><path d="M7 14c2-1 3 1 5 0s3-1 5 0" /></svg><span>Pond</span>
@@ -55,6 +55,11 @@
         <p id="coverNote" class="note"></p>
       </div>
 
+      <div id="boulderRow" class="row" hidden>
+        <span class="label">Boulder size <small class="hint-inline">new shape every time</small></span>
+        <div id="boulderGrid" class="chips three" role="radiogroup" aria-label="Boulder size"></div>
+      </div>
+
       <div class="row">
         <label for="size" class="label">Size <output id="sizeOut">1.0×</output></label>
         <input type="range" id="size" min="0.5" max="2" step="0.05" value="1" />
@@ -63,9 +68,27 @@
       <p id="selectionInfo" class="muted"></p>
 
       <div class="actions">
-        <button id="setupBtn" class="ghost">Garden setup</button>
+        <button id="soundBtn" class="ghost" aria-pressed="true">Sound on</button>
+        <button id="sampleBtn" class="ghost">Sample</button>
         <button id="clearBtn" class="ghost">Clear</button>
       </div>
+
+      <fieldset id="gardenSettings" class="settings">
+        <legend class="label">Garden</legend>
+        <div class="seg two" role="radiogroup" aria-label="Garden shape">
+          <button type="button" data-shape="circle">Circle</button>
+          <button type="button" data-shape="rectangle">Rectangle</button>
+        </div>
+        <div class="fields">
+          <label><span id="widthLabel">Diameter</span><span class="unit"><input type="number" id="cfgWidth" min="1.5" max="30" step="0.5" /> m</span></label>
+          <label id="depthField" hidden><span>Depth</span><span class="unit"><input type="number" id="cfgDepth" min="1.5" max="30" step="0.5" /> m</span></label>
+          <label><span>Margin</span><span class="unit"><input type="number" id="cfgMargin" min="0" max="1.5" step="0.05" /> m</span></label>
+        </div>
+        <p class="note">
+          The margin only keeps things inside the <em>virtual</em> garden's edge. It can't see walls or people and
+          doesn't replace your headset's boundary or a supervisor keeping the space clear.
+        </p>
+      </fieldset>
     </aside>
 
     <div id="enterBox" class="enter">
@@ -77,39 +100,6 @@
     <p id="hint" class="hint"></p>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <dialog id="setup">
-      <form method="dialog" id="setupForm">
-        <h2>Garden setup</h2>
-        <p class="muted">Set the footprint the immersive garden will fill. Sizes are in meters.</p>
-
-        <fieldset class="shape">
-          <legend class="label">Shape</legend>
-          <label><input type="radio" name="shape" value="circle" checked /> Circle</label>
-          <label><input type="radio" name="shape" value="rectangle" /> Rectangle</label>
-        </fieldset>
-
-        <div class="grid">
-          <label><span id="widthLabel">Diameter (m)</span><input type="number" name="width" min="1.5" max="12" step="0.1" value="5" required /></label>
-          <label id="depthField" hidden><span>Depth (m)</span><input type="number" name="depth" min="1.5" max="12" step="0.1" value="4" /></label>
-          <label><span>Safety margin (m)</span><input type="number" name="margin" min="0" max="1.5" step="0.05" value="0.3" /></label>
-        </div>
-
-        <p class="notice">
-          <strong>About safety:</strong> the margin only keeps garden objects and your viewpoint away from the edge of the
-          <em>virtual</em> garden. It cannot see walls, furniture or people, and it does not replace a headset's own
-          boundary (Guardian / play area) or a supervisor keeping the real space clear.
-        </p>
-
-        <div class="dialog-actions" id="firstRunActions">
-          <button value="empty" class="ghost">Start empty</button>
-          <button value="sample" class="primary">Start with a sample garden</button>
-        </div>
-        <div class="dialog-actions" id="editActions" hidden>
-          <button value="cancel" class="ghost" formnovalidate>Cancel</button>
-          <button value="apply" class="primary">Apply</button>
-        </div>
-      </form>
-    </dialog>
 
   </body>
 </html>
